@@ -1,10 +1,23 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
+import supabase from "../supabase/supabase";
+import { useNavigate } from "react-router";
 
 function Quizapp() {
   const URL = "http://localhost:3000/quiz";
   const [quizData, setQuizData] = useState([]);
   const [selected, setSelected] = useState("");
+
+  const navigate = useNavigate();
+
+  const logout = async (e) => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      console.log(error.message);
+    }
+    navigate("/");
+  };
 
   useEffect(() => {
     const fetchData = async () => {
@@ -37,7 +50,10 @@ function Quizapp() {
       <div className="w-full max-w-xl bg-white rounded-2xl shadow-xl overflow-hidden">
         <div className="bg-indigo-600 text-white flex justify-between items-center px-6 py-4">
           <h1 className="text-xl font-semibold">Quiz App</h1>
-          <button className="px-4 py-1.5 bg-white text-indigo-600 rounded-md text-sm font-medium">
+          <button
+            onClick={logout}
+            className="px-4 py-1.5 bg-white text-indigo-600 rounded-md text-sm font-medium"
+          >
             Logout
           </button>
         </div>

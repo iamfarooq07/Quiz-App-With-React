@@ -1,11 +1,23 @@
 import React, { useState } from "react";
+import supabase from "../supabase/supabase";
+import { useNavigate } from "react-router";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email,
+      password: password,
+    });
+    if (error) {
+      console.log(error.message);
+    }
+    navigate("/quizapp");
     console.log("Email:", email);
     console.log("Password:", password);
   };

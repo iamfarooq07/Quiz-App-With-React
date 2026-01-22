@@ -8,8 +8,8 @@ function App() {
   return (
     <div>
       <Routes>
-        <Route index element={<Login />} />
-        <Route path="/sign" element={<Signup />} />
+        <Route index element={<Signup />} />
+        <Route path="/sign" element={<Login />} />
         <Route path="/quizapp" element={<Quizapp />} />
       </Routes>
     </div>

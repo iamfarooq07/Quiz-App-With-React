@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+// import { supabase } from "../supabase/supabase.js";
+import supabase from "../supabase/supabase";
 // import { Link } from "react-router-dom";
 
 function Signup() {
@@ -6,11 +8,25 @@ function Signup() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Name:", name);
-    console.log("Email:", email);
-    console.log("Password:", password);
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          full_name: name,
+        },
+      },
+    });
+
+    if (error) {
+      console.error("Error signing up:", error.message);
+    } else {
+      console.log("Sign up successful:", data);
+      alert("Check your email to confirm your account!");
+    }
   };
 
   return (
