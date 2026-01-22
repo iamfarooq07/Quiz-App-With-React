@@ -1,0 +1,69 @@
+{
+  "quiz": [
+    {
+      "id": 1,
+      "question": "What is your name?",
+      "options": ["Muhammad Farooq", "Ali Ahmed", "Ahmed Khan", "Usman Ali"],
+      "correctAnswer": "Muhammad Farooq"
+    },
+    {
+      "id": 2,
+      "question": "Which language is used for web development?",
+      "options": ["Python", "Java", "JavaScript", "C++"],
+      "correctAnswer": "JavaScript"
+    },
+    {
+      "id": 3,
+      "question": "React is a _____?",
+      "options": ["Programming Language", "Framework", "Library", "Database"],
+      "correctAnswer": "Library"
+    },
+    {
+      "id": 4,
+      "question": "Which company developed React?",
+      "options": ["Google", "Microsoft", "Facebook", "Amazon"],
+      "correctAnswer": "Facebook"
+    },
+    {
+      "id": 5,
+      "question": "Which hook is used to manage state in React?",
+      "options": ["useEffect", "useState", "useContext", "useRef"],
+      "correctAnswer": "useState"
+    },
+    {
+      "id": 6,
+      "question": "Which method is used to fetch data from an API?",
+      "options": ["getData()", "fetch()", "axios()", "request()"],
+      "correctAnswer": "fetch()"
+    },
+    {
+      "id": 7,
+      "question": "Which HTML tag is used for inserting JavaScript?",
+      "options": ["<javascript>", "<script>", "<js>", "<code>"],
+      "correctAnswer": "<script>"
+    },
+    {
+      "id": 8,
+      "question": "Which operator is used to compare both value and type in JavaScript?",
+      "options": ["==", "=", "===", "!="],
+      "correctAnswer": "==="
+    },
+    {
+      "id": 9,
+      "question": "Which command is used to create a React app?",
+      "options": [
+        "npm create-react-app",
+        "npx create-react-app",
+        "npm react-app",
+        "react-new-app"
+      ],
+      "correctAnswer": "npx create-react-app"
+    },
+    {
+      "id": 10,
+      "question": "Which of the following is NOT a JavaScript data type?",
+      "options": ["String", "Number", "Boolean", "Character"],
+      "correctAnswer": "Character"
+    }
+  ]
+}
