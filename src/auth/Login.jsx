@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import supabase from "../supabase/supabase";
 import { useNavigate } from "react-router";
+import { toast } from "react-toastify";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -10,16 +11,27 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email,
       password: password,
     });
+
     if (error) {
-      console.log(error.message);
+      toast.error(error.message, {
+        autoClose: 2000,
+      });
+      return;
     }
+
+    toast.success("Login Successfully", {
+      autoClose: 2000,
+    });
+
+    setEmail("");
+    setPassword("");
+
     navigate("/quizapp");
-    console.log("Email:", email);
-    console.log("Password:", password);
   };
 
   return (

@@ -2,20 +2,30 @@
   "quiz": [
     {
       "id": 1,
-      "question": "What is your name?",
-      "options": ["Muhammad Farooq", "Ali Ahmed", "Ahmed Khan", "Usman Ali"],
-      "correctAnswer": "Muhammad Farooq"
+      "question": "What is JavaScript mainly used for?",
+      "options": [
+        "Styling web pages",
+        "Adding interactivity to web pages",
+        "Database management",
+        "Server configuration"
+      ],
+      "correctAnswer": "Adding interactivity to web pages"
     },
     {
       "id": 2,
-      "question": "Which language is used for web development?",
+      "question": "Which language runs in the browser?",
       "options": ["Python", "Java", "JavaScript", "C++"],
       "correctAnswer": "JavaScript"
     },
     {
       "id": 3,
       "question": "React is a _____?",
-      "options": ["Programming Language", "Framework", "Library", "Database"],
+      "options": [
+        "Programming Language",
+        "Framework",
+        "Library",
+        "Operating System"
+      ],
       "correctAnswer": "Library"
     },
     {
@@ -32,25 +42,31 @@
     },
     {
       "id": 6,
-      "question": "Which method is used to fetch data from an API?",
+      "question": "Which hook is used for side effects in React?",
+      "options": ["useState", "useEffect", "useMemo", "useRef"],
+      "correctAnswer": "useEffect"
+    },
+    {
+      "id": 7,
+      "question": "Which method is commonly used to fetch API data?",
       "options": ["getData()", "fetch()", "axios()", "request()"],
       "correctAnswer": "fetch()"
     },
     {
-      "id": 7,
-      "question": "Which HTML tag is used for inserting JavaScript?",
+      "id": 8,
+      "question": "Which HTML tag is used to include JavaScript?",
       "options": ["<javascript>", "<script>", "<js>", "<code>"],
       "correctAnswer": "<script>"
     },
     {
-      "id": 8,
-      "question": "Which operator is used to compare both value and type in JavaScript?",
+      "id": 9,
+      "question": "Which operator checks both value and type in JavaScript?",
       "options": ["==", "=", "===", "!="],
       "correctAnswer": "==="
     },
     {
-      "id": 9,
-      "question": "Which command is used to create a React app?",
+      "id": 10,
+      "question": "Which command creates a React app using CRA?",
       "options": [
         "npm create-react-app",
         "npx create-react-app",
@@ -60,10 +76,39 @@
       "correctAnswer": "npx create-react-app"
     },
     {
-      "id": 10,
+      "id": 11,
       "question": "Which of the following is NOT a JavaScript data type?",
       "options": ["String", "Number", "Boolean", "Character"],
       "correctAnswer": "Character"
+    },
+    {
+      "id": 12,
+      "question": "What does JSX stand for?",
+      "options": [
+        "JavaScript XML",
+        "Java Syntax Extension",
+        "JSON XML",
+        "JavaScript XHTML"
+      ],
+      "correctAnswer": "JavaScript XML"
+    },
+    {
+      "id": 13,
+      "question": "Which React feature allows code reusability?",
+      "options": ["Hooks", "Components", "Props", "State"],
+      "correctAnswer": "Components"
+    },
+    {
+      "id": 14,
+      "question": "Which keyword is used to declare a constant in JavaScript?",
+      "options": ["var", "let", "const", "static"],
+      "correctAnswer": "const"
+    },
+    {
+      "id": 15,
+      "question": "Which array method is used to render lists in React?",
+      "options": ["for()", "map()", "filter()", "reduce()"],
+      "correctAnswer": "map()"
     }
   ]
 }

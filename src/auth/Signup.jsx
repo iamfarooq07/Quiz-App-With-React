@@ -1,31 +1,54 @@
 import React, { useState } from "react";
-// import { supabase } from "../supabase/supabase.js";
 import supabase from "../supabase/supabase";
-// import { Link } from "react-router-dom";
+import { Link } from "react-router";
+import { toast } from "react-toastify";
 
 function Signup() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (loading) return; // prevent multiple clicks
+    setLoading(true);
 
-    const { data, error } = await supabase.auth.signUp({
-      email: email,
-      password: password,
-      options: {
-        data: {
-          full_name: name,
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: name },
         },
-      },
-    });
+      });
 
-    if (error) {
-      console.error("Error signing up:", error.message);
-    } else {
-      console.log("Sign up successful:", data);
-      alert("Check your email to confirm your account!");
+      if (error) {
+        if (error.status === 429) {
+          toast.error(
+            "Too many requests. Please wait a few seconds and try again.",
+            { autoClose: 2000 },
+          );
+        } else {
+          toast.error(error.message, { autoClose: 1500 });
+        }
+        return;
+      }
+
+      setName("");
+      setEmail("");
+      setPassword("");
+
+      toast.success(
+        "Sign up successful! Please check your email to confirm your account.",
+        { autoClose: 2000 },
+      );
+    } catch (err) {
+      toast.error("Something went wrong! Please try again.", {
+        autoClose: 1500,
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -75,17 +98,20 @@ function Signup() {
 
           <button
             type="submit"
-            className="w-full py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+            disabled={loading}
+            className={`w-full py-3 bg-indigo-600 text-white rounded-lg font-medium transition ${
+              loading ? "opacity-50 cursor-not-allowed" : "hover:bg-indigo-700"
+            }`}
           >
-            Sign Up
+            {loading ? "Signing Up..." : "Sign Up"}
           </button>
         </form>
 
         <p className="mt-5 text-sm text-gray-500 text-center">
           Already have an account?{" "}
-          {/* <Link to="/login" className="text-indigo-600 hover:underline">
+          <Link to="/login" className="text-indigo-600 hover:underline">
             Login
-          </Link> */}
+          </Link>
         </p>
       </div>
     </div>

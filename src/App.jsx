@@ -9,7 +9,7 @@ function App() {
     <div>
       <Routes>
         <Route index element={<Signup />} />
-        <Route path="/sign" element={<Login />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/quizapp" element={<Quizapp />} />
       </Routes>
     </div>
